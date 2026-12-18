@@ -1,0 +1,12 @@
+[Unit]
+Description=Configura la interfaz uap0 (AP fijo de la Pi)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/setup-uap0.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
